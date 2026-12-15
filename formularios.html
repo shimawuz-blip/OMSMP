@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080811">
+  <title>Formulários | OMNI SMP</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:#080811;color:#f4f0ff;font-family:Arial,sans-serif}
+    header{padding:22px 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .logo{font-size:23px;font-weight:900;letter-spacing:4px;color:#b58aff}
+    nav{display:flex;gap:24px;flex-wrap:wrap}
+    nav a{color:#aaa4bd;text-decoration:none;font-size:14px}
+    nav a:hover{color:#c5a5ff}
+    main{max-width:1050px;margin:auto;padding:75px 24px 100px}
+    .eyebrow{color:#c5a5ff;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+    h1{font-size:clamp(38px,7vw,62px);margin-bottom:16px}
+    .intro{color:#aaa4bd;line-height:1.8;max-width:680px}
+    .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:42px}
+    .form-card{display:block;text-decoration:none;color:inherit;padding:28px;border-radius:14px;background:#11111e;border:1px solid #ffffff16;transition:.2s}
+    .form-card:hover{border-color:#a77aff88;transform:translateY(-4px)}
+    .number{color:#a77aff;font-size:13px;letter-spacing:2px;margin-bottom:22px}
+    h2{font-size:23px;margin-bottom:12px}
+    .form-card p{color:#aaa4bd;line-height:1.7;font-size:14px}
+    .open{display:inline-block;margin-top:24px;color:#c5a5ff;font-weight:bold;font-size:14px}
+    footer{text-align:center;padding:28px;color:#777187;border-top:1px solid #ffffff12;font-size:13px}
+    @media(max-width:650px){header{flex-direction:column;gap:18px}nav{justify-content:center;gap:14px}nav a{font-size:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html" style="text-decoration:none">OMNI</a>
+    <nav>
+      <a href="index.html">Início</a><a href="wiki.html">Wiki</a><a href="formularios.html">Formulários</a><a href="inscricoes.html">Inscrições</a><a href="noticias.html">Notícias</a>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow">OMNI SMP • Central de formulários</div>
+    <h1>Formulários</h1>
+    <p class="intro">Nesta área ficarão reunidos os formulários do projeto. Escolha o formulário desejado para consultar as perguntas e preencher as informações solicitadas.</p>
+    <section class="forms">
+      <a class="form-card" href="formulario-rpg.html">
+        <div class="number">FORMULÁRIO 01</div>
+        <h2>Ficha de personagem</h2>
+        <p>Apresente seu personagem, sua história, personalidade, objetivos, habilidades e limitações para o RPG do OMNI SMP.</p>
+        <span class="open">Abrir formulário →</span>
+      </a>
+    </section>
+  </main>
+  <footer>OMNI SMP © 2026 — Todos os direitos reservados.</footer>
+</body>
+</html>
