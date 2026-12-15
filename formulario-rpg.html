@@ -76,9 +76,9 @@
   </header>
   <main>
     <a class="back" href="formularios.html">← Voltar aos formulários</a>
-    <div class="eyebrow">OMNI SMP • Formulário 01 • Inscrição</div>
-    <h1>Inscrição e ficha de personagem</h1>
-    <p class="intro">Este formulário reúne sua inscrição como participante e a apresentação do personagem que deseja interpretar no OMNI SMP. Preencha seus dados de jogador, conte sobre sua experiência e disponibilidade e desenvolva a história, personalidade, objetivos, habilidades e limitações do personagem.</p>
+    <div class="eyebrow">OMNI SMP • FORMULÁRIO DE INSCRIÇÃO</div>
+    <h1>Formulário de inscrição</h1>
+    <p class="intro">Este é o formulário de inscrição do OMNI SMP. Ele reúne seus dados como participante e todas as informações do personagem que deseja interpretar. A ficha de personagem faz parte desta mesma inscrição, não é um formulário separado.</p>
 
     <form id="character-form">
       <fieldset>
@@ -169,10 +169,10 @@
 
       <div class="actions">
         <button type="submit">Revisar ficha</button>
-        <p class="notice">Os campos com * são obrigatórios. Esta é uma versão de avaliação: o envio e o armazenamento das respostas ainda serão configurados após a revisão do formulário.</p>
+        <p class="notice">Os campos com * são obrigatórios. A revisão permite conferir os campos e gerar um PDF no seu dispositivo. O envio para a equipe e o armazenamento online ainda não estão ativos.</p>
       </div>
       <div id="feedback" role="status">Sua ficha foi validada. Use o botão abaixo para abrir a janela de impressão e escolher “Salvar como PDF”.</div>
-      <button type="button" id="download-pdf" hidden>Baixar ficha em PDF</button>
+      <button type="button" id="download-pdf" hidden>Salvar inscrição em PDF</button>
       <section id="pdf-sheet" aria-label="Ficha pronta para salvar em PDF"></section>
     </form>
   </main>
@@ -194,7 +194,7 @@
       pdfSheet.replaceChildren();
       const characterName = characterForm.elements.charname.value.trim() || 'Personagem';
       addPdfText(pdfSheet, 'h1', '', characterName);
-      addPdfText(pdfSheet, 'p', 'pdf-subtitle', 'OMNI SMP • Ficha de personagem');
+      addPdfText(pdfSheet, 'p', 'pdf-subtitle', 'OMNI SMP • Formulário de inscrição e ficha de personagem');
 
       characterForm.querySelectorAll('fieldset').forEach((fieldset) => {
         const legend = fieldset.querySelector('legend');
