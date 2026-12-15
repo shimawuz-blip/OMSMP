@@ -1,0 +1,8 @@
+.git/**
+.wrangler/**
+src/**
+migrations/**
+wrangler.toml
+wrangler.toml.example
+README.md
+.assetsignore
