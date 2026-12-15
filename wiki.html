@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki | OMNI SMP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080811;color:#f4f0ff;font-family:Arial,sans-serif}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff15;flex-wrap:wrap;gap:20px}
+.logo{font-size:24px;font-weight:900;letter-spacing:4px;color:#b58aff;text-decoration:none}
+nav{display:flex;gap:25px;flex-wrap:wrap}
+nav a{color:#aaa4bd;text-decoration:none;font-size:14px}
+nav a:hover{color:#c5a5ff}
+main{max-width:1150px;margin:auto;padding:65px 25px}
+.tag{color:#b58aff;font-size:12px;letter-spacing:3px}
+h1{font-size:48px;margin:15px 0}
+.intro{color:#aaa4bd;line-height:1.8;max-width:700px}
+.search{width:100%;margin:35px 0;padding:17px;background:#11111e;border:1px solid #ffffff20;border-radius:8px;color:white;font-size:15px;outline:none}
+.search:focus{border-color:#a77aff}
+h2{font-size:23px;margin:35px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{display:block;padding:25px;background:#11111e;border:1px solid #ffffff15;border-radius:12px;text-decoration:none;color:white;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#a77aff88}
+.card span{font-size:12px;color:#b58aff;letter-spacing:2px}
+.card h3{margin:13px 0;font-size:19px}
+.card p{color:#aaa4bd;font-size:14px;line-height:1.7}
+footer{text-align:center;padding:30px;border-top:1px solid #ffffff15;color:#777187;font-size:13px}
+.empty{display:none;color:#aaa4bd;padding:20px 0}
+@media(max-width:600px){header{justify-content:center}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">OMNI</a>
+<nav>
+<a href="index.html">Início</a>
+<a href="wiki.html">Wiki</a>
+<a href="noticias.html">Notícias</a>
+<a href="formularios.html">Formulários</a>
+<a href="inscricoes.html">Inscrições</a>
+<a href="modpack.html">Modpack</a>
+</nav>
+</header>
+
+<main>
+<span class="tag">ENCICLOPÉDIA OFICIAL</span>
+<h1>Wiki do OMNI</h1>
+<p class="intro">
+Explore a história, os personagens, os conceitos e os mistérios
+do universo de OMNI. Aqui você encontrará informações sobre
+tudo o que já foi descoberto e estabelecido no projeto.
+</p>
+
+<input class="search" id="search" type="search"
+placeholder="Pesquisar na Wiki...">
+
+<h2>Cosmologia e existência</h2>
+<div class="grid">
+<a class="card" href="wiki/cosmologia.html">
+<span>CONCEITOS</span><h3>Cosmologia</h3>
+<p>Entenda OMNI, a existência, os universos e as dimensões.</p>
+</a>
+<a class="card" href="wiki/guias.html">
+<span>ENTIDADES</span><h3>Os Guias</h3>
+<p>Conheça as essências criadas a partir de OMNI.</p>
+</a>
+<a class="card" href="wiki/vorakh.html">
+<span>AMEAÇAS</span><h3>Vorakh</h3>
+<p>Conheça a entidade que deseja consumir tudo o que existe.</p>
+</a>
+</div>
+
+<h2>Entidades e forças</h2>
+<div class="grid">
+<a class="card" href="wiki/arautos.html">
+<span>ENTIDADES</span><h3>Os Arautos</h3>
+<p>As figuras ligadas à influência e aos objetivos de Vorakh.</p>
+</a>
+<a class="card" href="wiki/companheiros.html">
+<span>SISTEMAS</span><h3>Companheiros</h3>
+<p>Descubra o conceito dos seres ligados às essências dos Guias.</p>
+</a>
+</div>
+
+<h2>Mundos e história</h2>
+<div class="grid">
+<a class="card" href="wiki/nexus.html">
+<span>LOCALIDADES</span><h3>Nexus</h3>
+<p>O mundo independente localizado entre os universos.</p>
+</a>
+<a class="card" href="wiki/convocados.html">
+<span>PERSONAGENS</span><h3>Os Convocados</h3>
+<p>Indivíduos selecionados por OMNI e trazidos até Nexus.</p>
+</a>
+<a class="card" href="wiki/cronologia.html">
+<span>HISTÓRIA</span><h3>Cronologia</h3>
+<p>Acompanhe os principais acontecimentos da existência.</p>
+</a>
+</div>
+<p class="empty" id="empty">Nenhum conteúdo encontrado.</p>
+</main>
+
+<footer>OMNI SMP © 2026 — Wiki oficial</footer>
+
+<script>
+const search=document.getElementById("search");
+const cards=[...document.querySelectorAll(".card")];
+const empty=document.getElementById("empty");
+search.addEventListener("input",()=>{
+ const term=search.value.toLowerCase();
+ let visible=0;
+ cards.forEach(card=>{
+  const match=card.innerText.toLowerCase().includes(term);
+  card.style.display=match?"block":"none";
+  if(match)visible++;
+ });
+ empty.style.display=visible?"none":"block";
+});
+</script>
+</body>
+</html>
