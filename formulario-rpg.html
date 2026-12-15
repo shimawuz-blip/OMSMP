@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080811">
+  <title>Ficha de Personagem | OMNI SMP</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:#080811;color:#f4f0ff;font-family:Arial,sans-serif}
+    header{padding:22px 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .logo{font-size:23px;font-weight:900;letter-spacing:4px;color:#b58aff;text-decoration:none}
+    nav{display:flex;gap:24px;flex-wrap:wrap}
+    nav a{color:#aaa4bd;text-decoration:none;font-size:14px}
+    nav a:hover{color:#c5a5ff}
+    main{max-width:900px;margin:auto;padding:55px 22px 90px}
+    .back{color:#c5a5ff;text-decoration:none;font-size:14px;display:inline-block;margin-bottom:28px}
+    .eyebrow{font-size:12px;letter-spacing:3px;color:#c5a5ff;text-transform:uppercase;margin-bottom:14px}
+    h1{font-size:clamp(34px,6vw,52px);margin-bottom:14px}
+    .intro{color:#aaa4bd;line-height:1.8;margin-bottom:32px;max-width:720px}
+    form{background:#10101c;border:1px solid #ffffff16;border-radius:16px;padding:30px}
+    fieldset{border:0;margin-bottom:34px}
+    legend{font-size:21px;font-weight:bold;color:#d7c4ff;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #ffffff18;width:100%}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .field{display:flex;flex-direction:column;gap:8px}
+    .full{grid-column:1/-1}
+    label{font-size:14px;color:#e4def2}
+    .hint{font-size:12px;color:#89839b;line-height:1.5}
+    input,select,textarea{width:100%;background:#090912;border:1px solid #ffffff22;border-radius:8px;padding:13px 14px;color:#f4f0ff;font:inherit;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#a77aff}
+    textarea{min-height:120px;resize:vertical;line-height:1.6}
+    select:invalid{color:#89839b}
+    .checkline{display:flex;align-items:flex-start;gap:10px;color:#aaa4bd;font-size:13px;line-height:1.6}
+    .checkline input{width:auto;margin-top:3px;accent-color:#a77aff}
+    .actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    button{border:0;border-radius:8px;padding:14px 22px;background:#a77aff;color:#090811;font-weight:bold;font-size:14px;cursor:pointer}
+    button:hover{background:#c5a5ff}
+    .notice{color:#8f89a2;font-size:12px;line-height:1.6;max-width:430px}
+    #feedback{display:none;margin-top:18px;padding:14px;border:1px solid #a77aff55;border-radius:8px;color:#d7c4ff;background:#a77aff12;line-height:1.6}
+    footer{text-align:center;padding:28px;color:#777187;border-top:1px solid #ffffff12;font-size:13px}
+    @media(max-width:650px){header{flex-direction:column;gap:18px}nav{justify-content:center;gap:14px}nav a{font-size:12px}form{padding:20px}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">OMNI</a>
+    <nav>
+      <a href="index.html">Início</a><a href="wiki.html">Wiki</a><a href="formularios.html">Formulários</a><a href="noticias.html">Notícias</a>
+    </nav>
+  </header>
+  <main>
+    <a class="back" href="formularios.html">← Voltar aos formulários</a>
+    <div class="eyebrow">OMNI SMP • Formulário 01</div>
+    <h1>Ficha de personagem</h1>
+    <p class="intro">Use este formulário para apresentar o personagem que deseja interpretar no OMNI SMP. Tente responder com clareza e desenvolver ideias que deem espaço para histórias, relações e evolução durante o RPG.</p>
+
+    <form id="character-form">
+      <fieldset>
+        <legend>1. Informações do jogador</legend>
+        <div class="grid">
+          <div class="field"><label for="player">Nome ou apelido do jogador *</label><input id="player" name="player" required maxlength="60" placeholder="Como podemos te chamar?"></div>
+          <div class="field"><label for="discord">Usuário do Discord *</label><input id="discord" name="discord" required maxlength="80" placeholder="@usuario"></div>
+          <div class="field"><label for="minecraft">Nick no Minecraft *</label><input id="minecraft" name="minecraft" required maxlength="40" placeholder="Seu nick"></div>
+          <div class="field"><label for="age">Idade do jogador</label><input id="age" name="age" type="number" min="10" max="99" placeholder="Opcional"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Identidade do personagem</legend>
+        <div class="grid">
+          <div class="field"><label for="charname">Nome do personagem *</label><input id="charname" name="charname" required maxlength="70" placeholder="Nome completo ou apelido"></div>
+          <div class="field"><label for="charage">Idade do personagem *</label><input id="charage" name="charage" required maxlength="30" placeholder="Ex.: 24 anos, desconhecida"></div>
+          <div class="field"><label for="race">Raça ou espécie *</label><input id="race" name="race" required maxlength="80" placeholder="Humano, criatura, espécie original..."></div>
+          <div class="field"><label for="origin">Mundo ou realidade de origem *</label><input id="origin" name="origin" required maxlength="120" placeholder="De onde veio?"></div>
+          <div class="field full"><label for="appearance">Aparência *</label><textarea id="appearance" name="appearance" required maxlength="1800" placeholder="Descreva a aparência física, roupas e características marcantes."></textarea></div>
+          <div class="field full"><label for="personality">Personalidade *</label><textarea id="personality" name="personality" required maxlength="2200" placeholder="Como age? Como trata outras pessoas? Quais são seus hábitos e defeitos?"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. História e motivações</legend>
+        <div class="grid">
+          <div class="field full"><label for="history">História do personagem *</label><textarea id="history" name="history" required maxlength="6000" placeholder="Conte sua origem, acontecimentos importantes e como era sua vida antes de chegar a Nexus."></textarea><span class="hint">Evite resumir tudo em poderes ou feitos. Dê contexto para quem é o personagem.</span></div>
+          <div class="field full"><label for="goals">Objetivos e motivações *</label><textarea id="goals" name="goals" required maxlength="2200" placeholder="O que deseja alcançar? O que o mantém seguindo em frente?"></textarea></div>
+          <div class="field full"><label for="fears">Medos, conflitos ou inseguranças</label><textarea id="fears" name="fears" maxlength="1800" placeholder="O que pode abalar ou colocar o personagem em dificuldade?"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Habilidades e limitações</legend>
+        <div class="grid">
+          <div class="field full"><label for="abilities">Habilidades e poderes *</label><textarea id="abilities" name="abilities" required maxlength="3500" placeholder="Explique cada habilidade, o que ela faz e como é utilizada."></textarea></div>
+          <div class="field full"><label for="limits">Limitações, fraquezas e custos *</label><textarea id="limits" name="limits" required maxlength="3000" placeholder="Quais são os limites dos poderes? Existem custos, condições, riscos ou pontos fracos?"></textarea></div>
+          <div class="field full"><label for="skills">Conhecimentos e capacidades sem poderes</label><textarea id="skills" name="skills" maxlength="1800" placeholder="Ex.: medicina, estratégia, engenharia, sobrevivência, combate..."></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Integração no OMNI SMP</legend>
+        <div class="grid">
+          <div class="field full"><label for="arrival">Como o personagem reagiria ao chegar a Nexus? *</label><textarea id="arrival" name="arrival" required maxlength="1800" placeholder="Como lidaria com um mundo desconhecido e com pessoas de outras realidades?"></textarea></div>
+          <div class="field full"><label for="alignment">Como ele tende a agir diante do conflito envolvendo OMNI e Vorakh?</label><select id="alignment" name="alignment"><option value="">Ainda não sabe / prefere descobrir em jogo</option><option>Aliado de OMNI</option><option>Aliado de Vorakh</option><option>Independente</option><option>Outro caminho</option></select></div>
+          <div class="field full"><label for="extra">Informações adicionais</label><textarea id="extra" name="extra" maxlength="2200" placeholder="Relações, detalhes importantes, referências ou qualquer informação que não se encaixou acima."></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Confirmação</legend>
+        <label class="checkline"><input type="checkbox" id="agreement" required><span>Confirmo que as informações apresentadas são verdadeiras dentro da proposta do personagem e entendo que a equipe poderá solicitar ajustes de poderes, raça ou habilidades para manter o equilíbrio e a coerência do RPG. *</span></label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Revisar ficha</button>
+        <p class="notice">Os campos com * são obrigatórios. Esta é uma versão de avaliação: o envio e o armazenamento das respostas ainda serão configurados após a revisão do formulário.</p>
+      </div>
+      <div id="feedback" role="status">A estrutura do formulário foi validada. O envio definitivo ainda não está ativado; suas respostas não foram armazenadas.</div>
+    </form>
+  </main>
+  <footer>OMNI SMP © 2026 — Todos os direitos reservados.</footer>
+  <script>
+    document.getElementById('character-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      const feedback = document.getElementById('feedback');
+      feedback.style.display = 'block';
+      feedback.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  </script>
+</body>
+</html>
