@@ -39,7 +39,6 @@ footer{text-align:center;padding:30px;border-top:1px solid #ffffff15;color:#7771
 <a href="wiki.html">Wiki</a>
 <a href="noticias.html">Notícias</a>
 <a href="formularios.html">Formulários</a>
-
 <a href="modpack.html">Modpack</a>
 </nav>
 </header>
@@ -97,7 +96,7 @@ placeholder="Pesquisar na Wiki...">
 <a class="card" href="wiki/cronologia.html">
 <span>HISTÓRIA</span><h3>Cronologia</h3>
 <p>Acompanhe os principais acontecimentos da existência.</p>
-</div>
+</a>
 </div>
 <p class="empty" id="empty">Nenhum conteúdo encontrado.</p>
 </main>
@@ -107,14 +106,21 @@ placeholder="Pesquisar na Wiki...">
 <script>
 const search=document.getElementById("search");
 const cards=[...document.querySelectorAll(".card")];
+const grids=[...document.querySelectorAll(".grid")];
 const empty=document.getElementById("empty");
 search.addEventListener("input",()=>{
- const term=search.value.toLowerCase();
+ const term=search.value.trim().toLocaleLowerCase("pt-BR");
  let visible=0;
  cards.forEach(card=>{
-  const match=card.innerText.toLowerCase().includes(term);
+  const match=card.innerText.toLocaleLowerCase("pt-BR").includes(term);
   card.style.display=match?"block":"none";
   if(match)visible++;
+ });
+ grids.forEach(grid=>{
+  const hasVisible=[...grid.children].some(card=>card.style.display!=="none");
+  grid.style.display=hasVisible?"grid":"none";
+  const heading=grid.previousElementSibling;
+  if(heading && heading.tagName==="H2") heading.style.display=hasVisible?"":"none";
  });
  empty.style.display=visible?"none":"block";
 });
