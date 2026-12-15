@@ -251,7 +251,9 @@
       submitButton.disabled = true;
       submitButton.textContent = 'Enviando...';
       feedback.style.display = 'block';
-      feedback.textContent = 'Enviando sua inscrição para a equipe...';
+      feedback.textContent = 'Preparando sua ficha e enviando para a equipe...';
+      buildPdfSheet();
+      downloadPdfButton.hidden = false;
       try {
         const data = {};
         new FormData(this).forEach((value, key) => {
@@ -265,7 +267,6 @@
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || 'Não foi possível enviar sua inscrição.');
-        buildPdfSheet();
         feedback.textContent = 'Inscrição enviada com sucesso! Guarde seu número de protocolo: ' + result.id + '. Você também pode salvar uma cópia em PDF.';
         downloadPdfButton.hidden = false;
         feedback.scrollIntoView({behavior:'smooth',block:'center'});
