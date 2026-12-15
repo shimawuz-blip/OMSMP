@@ -4,40 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080811">
-  <title>Ficha de RPG | OMNI SMP</title>
+  <title>Ficha de Personagem | OMNI SMP</title>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{min-height:100vh;background:#080811;color:#f4f0ff;font-family:Arial,sans-serif}
     header{padding:22px 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
     .logo{font-size:23px;font-weight:900;letter-spacing:4px;color:#b58aff;text-decoration:none}
     nav{display:flex;gap:24px;flex-wrap:wrap}
-    nav a{color:#aaa4bd;text-decoration:none;font-size:14px}nav a:hover{color:#c5a5ff}
-    main{max-width:940px;margin:auto;padding:52px 22px 90px}
+    nav a{color:#aaa4bd;text-decoration:none;font-size:14px}
+    nav a:hover{color:#c5a5ff}
+    main{max-width:900px;margin:auto;padding:55px 22px 90px}
     .back{color:#c5a5ff;text-decoration:none;font-size:14px;display:inline-block;margin-bottom:28px}
     .eyebrow{font-size:12px;letter-spacing:3px;color:#c5a5ff;text-transform:uppercase;margin-bottom:14px}
     h1{font-size:clamp(34px,6vw,52px);margin-bottom:14px}
-    .intro{color:#aaa4bd;line-height:1.8;margin-bottom:30px;max-width:760px}
+    .intro{color:#aaa4bd;line-height:1.8;margin-bottom:32px;max-width:720px}
     form{background:#10101c;border:1px solid #ffffff16;border-radius:16px;padding:30px}
-    fieldset{border:0;margin-bottom:36px}
+    fieldset{border:0;margin-bottom:34px}
     legend{font-size:21px;font-weight:bold;color:#d7c4ff;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #ffffff18;width:100%}
     .section-help{color:#8f89a2;font-size:13px;line-height:1.6;margin:-8px 0 18px}
+    .options{display:flex;flex-wrap:wrap;gap:10px}
+    .option{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #ffffff1c;background:#090912;border-radius:8px;color:#c8c1d8;font-size:13px}
+    .option input{width:auto;accent-color:#a77aff}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .field{display:flex;flex-direction:column;gap:8px;min-width:0}.full{grid-column:1/-1}
+    .field{display:flex;flex-direction:column;gap:8px}
+    .full{grid-column:1/-1}
     label{font-size:14px;color:#e4def2}
     .hint{font-size:12px;color:#89839b;line-height:1.5}
     input,select,textarea{width:100%;background:#090912;border:1px solid #ffffff22;border-radius:8px;padding:13px 14px;color:#f4f0ff;font:inherit;outline:none}
     input:focus,select:focus,textarea:focus{border-color:#a77aff}
-    textarea{min-height:110px;resize:vertical;line-height:1.6}
+    textarea{min-height:120px;resize:vertical;line-height:1.6}
     select:invalid{color:#89839b}
-    .options{display:flex;flex-wrap:wrap;gap:10px}
-    .option{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #ffffff1c;background:#090912;border-radius:8px;color:#c8c1d8;font-size:13px}
-    .option input{width:auto;accent-color:#a77aff}
     .checkline{display:flex;align-items:flex-start;gap:10px;color:#aaa4bd;font-size:13px;line-height:1.6}
-    .checkline input{width:auto;margin-top:3px;accent-color:#a77aff;flex:0 0 auto}
+    .checkline input{width:auto;margin-top:3px;accent-color:#a77aff}
     .actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
     button{border:0;border-radius:8px;padding:14px 22px;background:#a77aff;color:#090811;font-weight:bold;font-size:14px;cursor:pointer}
     button:hover{background:#c5a5ff}
-    .notice{color:#8f89a2;font-size:12px;line-height:1.6;max-width:500px}
+    .notice{color:#8f89a2;font-size:12px;line-height:1.6;max-width:430px}
     #feedback{display:none;margin-top:18px;padding:14px;border:1px solid #a77aff55;border-radius:8px;color:#d7c4ff;background:#a77aff12;line-height:1.6}
     footer{text-align:center;padding:28px;color:#777187;border-top:1px solid #ffffff12;font-size:13px}
     @media(max-width:650px){header{flex-direction:column;gap:18px}nav{justify-content:center;gap:14px}nav a{font-size:12px}form{padding:20px}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
@@ -46,27 +48,28 @@
 <body>
   <header>
     <a class="logo" href="index.html">OMNI</a>
-    <nav><a href="index.html">Início</a><a href="wiki.html">Wiki</a><a href="formularios.html">Formulários</a><a href="noticias.html">Notícias</a></nav>
+    <nav>
+      <a href="index.html">Início</a><a href="wiki.html">Wiki</a><a href="formularios.html">Formulários</a><a href="noticias.html">Notícias</a>
+    </nav>
   </header>
   <main>
     <a class="back" href="formularios.html">← Voltar aos formulários</a>
     <div class="eyebrow">OMNI SMP • Formulário 01</div>
-    <h1>Ficha de participação e personagem</h1>
-    <p class="intro">Este formulário reúne informações sobre você, sua disponibilidade e o personagem que deseja interpretar. Responda com calma e com suas próprias palavras. Não é necessário criar um personagem poderoso: buscamos conceitos interessantes, coerentes e com espaço para desenvolvimento.</p>
+    <h1>Ficha de personagem</h1>
+    <p class="intro">Use este formulário para apresentar o personagem que deseja interpretar no OMNI SMP. Tente responder com clareza e desenvolver ideias que deem espaço para histórias, relações e evolução durante o RPG.</p>
 
     <form id="character-form">
       <fieldset>
-        <legend>1. Quem é você?</legend>
+        <legend>1. Informações do jogador</legend>
         <div class="grid">
-          <div class="field"><label for="discord">Nome de usuário no Discord *</label><input id="discord" name="discord" required maxlength="80" placeholder="@usuario"></div>
+          <div class="field"><label for="player">Nome ou apelido do jogador *</label><input id="player" name="player" required maxlength="60" placeholder="Como podemos te chamar?"></div>
+          <div class="field"><label for="discord">Usuário do Discord *</label><input id="discord" name="discord" required maxlength="80" placeholder="@usuario"></div>
           <div class="field"><label for="minecraft">Nick no Minecraft *</label><input id="minecraft" name="minecraft" required maxlength="40" placeholder="Seu nick"></div>
-          <div class="field"><label for="displayname">Como devemos te chamar? *</label><input id="displayname" name="displayname" required maxlength="60" placeholder="Nome ou apelido"></div>
-          <div class="field"><label for="pronouns">Quais são os seus pronomes?</label><input id="pronouns" name="pronouns" maxlength="60" placeholder="Opcional"></div>
-          <div class="field"><label for="age">Qual é a sua idade? *</label><input id="age" name="age" type="number" min="10" max="99" required placeholder="Sua idade"></div>
+          <div class="field"><label for="age">Idade do jogador</label><input id="age" name="age" type="number" min="10" max="99" placeholder="Opcional"></div>
         </div>
       </fieldset>
 
-      <fieldset>
+<fieldset>
         <legend>2. Seu computador e seu tempo</legend>
         <div class="grid">
           <div class="field"><label for="ram">Quanto de RAM seu computador tem? *</label><input id="ram" name="ram" required maxlength="40" placeholder="Ex.: 16 GB"></div>
@@ -80,7 +83,7 @@
         </div>
       </fieldset>
 
-      <fieldset>
+<fieldset>
         <legend>3. Sua experiência</legend>
         <div class="grid">
           <div class="field full"><label for="rp-experience">Você já fez roleplay no Minecraft ou em outro jogo? Conte onde e como foi. *</label><textarea id="rp-experience" name="rp-experience" required maxlength="2500" placeholder="Conte sobre servidores, campanhas de RPG de mesa, experiências como mestre ou jogador..."></textarea></div>
@@ -89,23 +92,7 @@
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>4. Regras do servidor</legend>
-        <p class="section-help">Leia as regras oficiais antes de confirmar sua inscrição.</p>
-        <label class="checkline"><input type="checkbox" name="server-rules" required><span>Li as regras do servidor e concordo em respeitá-las. *</span></label>
-      </fieldset>
-
-      <fieldset>
-        <legend>5. Regras do roleplay</legend>
-        <div class="grid">
-          <div class="field full"><label for="metagaming">Com suas palavras, o que é metagaming e por que ele atrapalha o roleplay? *</label><textarea id="metagaming" name="metagaming" required maxlength="2200" placeholder="Explique com um exemplo, se quiser."></textarea></div>
-          <div class="field full"><label for="out-of-character">Você descobre um segredo do servidor fora do jogo, por exemplo em um canal do Discord. Seu personagem pode agir com base nessa informação? Por quê? *</label><textarea id="out-of-character" name="out-of-character" required maxlength="1600" placeholder="Explique como separaria o conhecimento do jogador e o do personagem."></textarea></div>
-          <div class="field full"><label for="conflict">Durante uma cena, outro jogador faz algo com seu personagem que você considera injusto. Como você agiria? *</label><textarea id="conflict" name="conflict" required maxlength="1600" placeholder="Como resolveria a situação dentro e fora do personagem?"></textarea></div>
-          <div class="field full"><label for="character-death">Seu personagem pode sofrer perdas graves ou até morrer na história. Como você encara isso? *</label><textarea id="character-death" name="character-death" required maxlength="1600" placeholder="Conte como lida com consequências narrativas."></textarea></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
+<fieldset>
         <legend>6. Como você joga?</legend>
         <div class="grid">
           <div class="field full"><label for="playstyle">No dia a dia, você prefere construir e farmar ou fazer roleplay?</label><div class="hint">1 = foco em construção e farm; 5 = foco em roleplay.</div><select id="playstyle" name="playstyle"><option value="">Selecione</option><option value="1">1 — Muito mais construção e farm</option><option value="2">2</option><option value="3">3 — Um pouco dos dois</option><option value="4">4</option><option value="5">5 — Muito mais roleplay</option></select></div>
@@ -115,52 +102,54 @@
       </fieldset>
 
       <fieldset>
-        <legend>7. Seu personagem</legend>
+        <legend>5. Identidade do personagem</legend>
         <div class="grid">
-          <div class="field"><label for="charname">Qual nome seu personagem usa? *</label><input id="charname" name="charname" required maxlength="70" placeholder="Nome do personagem"></div>
-          <div class="field"><label for="charage">Idade do personagem</label><input id="charage" name="charage" maxlength="40" placeholder="Opcional"></div>
-          <div class="field"><label for="race">Raça ou espécie</label><input id="race" name="race" maxlength="100" placeholder="Se já tiver definido"></div>
-          <div class="field"><label for="origin">De qual mundo ou realidade ele veio?</label><input id="origin" name="origin" maxlength="140" placeholder="Mundo de origem"></div>
-          <div class="field full"><label for="appearance">Como é a aparência dele? *</label><textarea id="appearance" name="appearance" required maxlength="2200" placeholder="Descreva rosto, cabelo, roupas, marcas e outras características visuais."></textarea></div>
-          <div class="field full"><label for="personality">Como é a personalidade do personagem? *</label><textarea id="personality" name="personality" required maxlength="2200" placeholder="Como se comporta, quais são suas qualidades, defeitos e hábitos?"></textarea></div>
-          <div class="field full"><label for="backstory">Conte a história do personagem.</label><textarea id="backstory" name="backstory" maxlength="5000" placeholder="Origem, passado, relações importantes e acontecimentos que o definiram."></textarea></div>
+          <div class="field"><label for="charname">Nome do personagem *</label><input id="charname" name="charname" required maxlength="70" placeholder="Nome completo ou apelido"></div>
+          <div class="field"><label for="charage">Idade do personagem *</label><input id="charage" name="charage" required maxlength="30" placeholder="Ex.: 24 anos, desconhecida"></div>
+          <div class="field"><label for="race">Raça ou espécie *</label><input id="race" name="race" required maxlength="80" placeholder="Humano, criatura, espécie original..."></div>
+          <div class="field"><label for="origin">Mundo ou realidade de origem *</label><input id="origin" name="origin" required maxlength="120" placeholder="De onde veio?"></div>
+          <div class="field full"><label for="appearance">Aparência *</label><textarea id="appearance" name="appearance" required maxlength="1800" placeholder="Descreva a aparência física, roupas e características marcantes."></textarea></div>
+          <div class="field full"><label for="personality">Personalidade *</label><textarea id="personality" name="personality" required maxlength="2200" placeholder="Como age? Como trata outras pessoas? Quais são seus hábitos e defeitos?"></textarea></div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>8. Situações de interpretação</legend>
-        <p class="section-help">Não existe uma única resposta certa. Queremos entender como você interpreta seu personagem e toma decisões dentro da história.</p>
+        <legend>6. História e motivações</legend>
         <div class="grid">
-          <div class="field full"><label for="arrival">Seu personagem atravessa uma fenda e desperta em Nexus, longe de tudo que conhece. O que sente e o que faria primeiro? *</label><textarea id="arrival" name="arrival" required maxlength="2200" placeholder="Descreva pensamentos, sentimentos e primeiras atitudes."></textarea></div>
-          <div class="field full"><label for="first-priority">Ao chegar, ele precisa encontrar abrigo e suprimentos. O que procuraria primeiro e por quê? *</label><textarea id="first-priority" name="first-priority" required maxlength="1800" placeholder="Explique as prioridades do personagem."></textarea></div>
-          <div class="field full"><label for="temptation">Imagine que um dos Arautos de Vorakh oferece ao personagem poder em troca de cooperação. Como ele reagiria? *</label><textarea id="temptation" name="temptation" required maxlength="2200" placeholder="Considere os objetivos, valores e relações do personagem."></textarea></div>
-          <div class="field full"><label for="loss">Durante uma missão, algo dá errado e alguém importante para ele desaparece ou sofre uma consequência grave. Como reage e o que pode mudar nele? *</label><textarea id="loss" name="loss" required maxlength="2200" placeholder="Conte como essa situação poderia afetar o personagem."></textarea></div>
+          <div class="field full"><label for="history">História do personagem *</label><textarea id="history" name="history" required maxlength="6000" placeholder="Conte sua origem, acontecimentos importantes e como era sua vida antes de chegar a Nexus."></textarea><span class="hint">Evite resumir tudo em poderes ou feitos. Dê contexto para quem é o personagem.</span></div>
+          <div class="field full"><label for="goals">Objetivos e motivações *</label><textarea id="goals" name="goals" required maxlength="2200" placeholder="O que deseja alcançar? O que o mantém seguindo em frente?"></textarea></div>
+          <div class="field full"><label for="fears">Medos, conflitos ou inseguranças</label><textarea id="fears" name="fears" maxlength="1800" placeholder="O que pode abalar ou colocar o personagem em dificuldade?"></textarea></div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>9. Desenvolvimento do personagem</legend>
+        <legend>7. Habilidades e limitações</legend>
         <div class="grid">
-          <div class="field full"><label for="future">Onde você gostaria de levar seu personagem no futuro? *</label><textarea id="future" name="future" required maxlength="2200" placeholder="Quais objetivos, mudanças ou caminhos gostaria de explorar?"></textarea></div>
-          <div class="field"><label for="main-path">Qual área combina mais com ele?</label><select id="main-path" name="main-path"><option value="">Selecione uma opção</option><option>Construção e arquitetura</option><option>Engenharia e maquinário</option><option>Exploração e aventura</option><option>Combate e defesa</option><option>Magia e estudos de conhecimento</option><option>Comércio e economia</option><option>Política e liderança</option><option>Outro / ainda não definido</option></select></div>
-          <div class="field"><label for="second-path">E em segundo lugar?</label><select id="second-path" name="second-path"><option value="">Selecione uma opção</option><option>Construção e arquitetura</option><option>Engenharia e maquinário</option><option>Exploração e aventura</option><option>Combate e defesa</option><option>Magia e estudos de conhecimento</option><option>Comércio e economia</option><option>Política e liderança</option><option>Outro / ainda não definido</option></select></div>
-          <div class="field full"><label for="extra">Espaço livre</label><textarea id="extra" name="extra" maxlength="2500" placeholder="Relações com outros personagens, ideias em conjunto, referências ou qualquer informação adicional."></textarea></div>
+          <div class="field full"><label for="abilities">Habilidades e poderes *</label><textarea id="abilities" name="abilities" required maxlength="3500" placeholder="Explique cada habilidade, o que ela faz e como é utilizada."></textarea></div>
+          <div class="field full"><label for="limits">Limitações, fraquezas e custos *</label><textarea id="limits" name="limits" required maxlength="3000" placeholder="Quais são os limites dos poderes? Existem custos, condições, riscos ou pontos fracos?"></textarea></div>
+          <div class="field full"><label for="skills">Conhecimentos e capacidades sem poderes</label><textarea id="skills" name="skills" maxlength="1800" placeholder="Ex.: medicina, estratégia, engenharia, sobrevivência, combate..."></textarea></div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>10. Imagem, voz e confirmação</legend>
-        <p class="section-help">A autorização abaixo é opcional e deve ser concedida apenas se você estiver confortável. Ela não interfere na avaliação da ficha.</p>
-        <label class="checkline"><input type="checkbox" name="media-consent"><span>Autorizo o uso da imagem do meu personagem e da voz do meu personagem em transmissões e vídeos relacionados ao OMNI SMP. Sei que posso não marcar esta opção.</span></label>
-        <div style="height:18px"></div>
-        <label class="checkline"><input type="checkbox" name="review-consent" required><span>Confirmo que as informações enviadas são verdadeiras e entendo que a equipe poderá conversar comigo e solicitar ajustes para manter a coerência e o equilíbrio do RPG. *</span></label>
+        <legend>8. Integração no OMNI SMP</legend>
+        <div class="grid">
+          <div class="field full"><label for="arrival">Como o personagem reagiria ao chegar a Nexus? *</label><textarea id="arrival" name="arrival" required maxlength="1800" placeholder="Como lidaria com um mundo desconhecido e com pessoas de outras realidades?"></textarea></div>
+          <div class="field full"><label for="alignment">Como ele tende a agir diante do conflito envolvendo OMNI e Vorakh?</label><select id="alignment" name="alignment"><option value="">Ainda não sabe / prefere descobrir em jogo</option><option>Aliado de OMNI</option><option>Aliado de Vorakh</option><option>Independente</option><option>Outro caminho</option></select></div>
+          <div class="field full"><label for="extra">Informações adicionais</label><textarea id="extra" name="extra" maxlength="2200" placeholder="Relações, detalhes importantes, referências ou qualquer informação que não se encaixou acima."></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>9. Confirmação</legend>
+        <label class="checkline"><input type="checkbox" id="agreement" required><span>Confirmo que as informações apresentadas são verdadeiras dentro da proposta do personagem e entendo que a equipe poderá solicitar ajustes de poderes, raça ou habilidades para manter o equilíbrio e a coerência do RPG. *</span></label>
       </fieldset>
 
       <div class="actions">
         <button type="submit">Revisar ficha</button>
-        <p class="notice">Os campos com * são obrigatórios. Esta versão serve para avaliar as perguntas; o envio definitivo e o armazenamento das respostas ainda serão configurados.</p>
+        <p class="notice">Os campos com * são obrigatórios. Esta é uma versão de avaliação: o envio e o armazenamento das respostas ainda serão configurados após a revisão do formulário.</p>
       </div>
-      <div id="feedback" role="status">Os campos obrigatórios foram preenchidos. O envio definitivo ainda não está ativado e nenhuma resposta foi armazenada.</div>
+      <div id="feedback" role="status">A estrutura do formulário foi validada. O envio definitivo ainda não está ativado; suas respostas não foram armazenadas.</div>
     </form>
   </main>
   <footer>OMNI SMP © 2026 — Todos os direitos reservados.</footer>
