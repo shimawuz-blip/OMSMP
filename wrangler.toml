@@ -1,6 +1,7 @@
 name = "omsmp"
 main = "src/worker.js"
 compatibility_date = "2026-12-15"
+keep_vars = true
 
 [assets]
 directory = "."
