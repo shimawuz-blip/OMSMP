@@ -19,8 +19,10 @@
     h1{font-size:clamp(34px,6vw,52px);margin-bottom:14px}
     .intro{color:#aaa4bd;line-height:1.8;margin-bottom:32px;max-width:720px}
     form{background:#10101c;border:1px solid #ffffff16;border-radius:16px;padding:30px}
-    fieldset{border:0;margin-bottom:34px}
+    form{counter-reset:form-section}
+    fieldset{border:0;margin-bottom:34px;counter-increment:form-section}
     legend{font-size:21px;font-weight:bold;color:#d7c4ff;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #ffffff18;width:100%}
+    legend::before{content:counter(form-section) '. ';}
     .section-help{color:#8f89a2;font-size:13px;line-height:1.6;margin:-8px 0 18px}
     .options{display:flex;flex-wrap:wrap;gap:10px}
     .option{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #ffffff1c;background:#090912;border-radius:8px;color:#c8c1d8;font-size:13px}
@@ -60,7 +62,7 @@
 
     <form id="character-form">
       <fieldset>
-        <legend>1. Informações do jogador</legend>
+        <legend>Informações do jogador</legend>
         <div class="grid">
           <div class="field"><label for="player">Nome ou apelido do jogador *</label><input id="player" name="player" required maxlength="60" placeholder="Como podemos te chamar?"></div>
           <div class="field"><label for="discord">Usuário do Discord *</label><input id="discord" name="discord" required maxlength="80" placeholder="@usuario"></div>
@@ -70,7 +72,7 @@
       </fieldset>
 
 <fieldset>
-        <legend>2. Seu computador e seu tempo</legend>
+        <legend>Seu computador e seu tempo</legend>
         <div class="grid">
           <div class="field"><label for="ram">Quanto de RAM seu computador tem? *</label><input id="ram" name="ram" required maxlength="40" placeholder="Ex.: 16 GB"></div>
           <div class="field"><label for="hardware">Processador e placa de vídeo *</label><input id="hardware" name="hardware" required maxlength="120" placeholder="Ex.: Ryzen 5 5600, RTX 5060"></div>
@@ -84,7 +86,7 @@
       </fieldset>
 
 <fieldset>
-        <legend>3. Sua experiência</legend>
+        <legend>Sua experiência</legend>
         <div class="grid">
           <div class="field full"><label for="rp-experience">Você já fez roleplay no Minecraft ou em outro jogo? Conte onde e como foi. *</label><textarea id="rp-experience" name="rp-experience" required maxlength="2500" placeholder="Conte sobre servidores, campanhas de RPG de mesa, experiências como mestre ou jogador..."></textarea></div>
           <div class="field full"><label for="staff-info">Existe algo que a equipe deveria saber antes de avaliar sua participação?</label><textarea id="staff-info" name="staff-info" maxlength="1500" placeholder="Opcional"></textarea></div>
@@ -93,7 +95,7 @@
       </fieldset>
 
 <fieldset>
-        <legend>4. Como você joga?</legend>
+        <legend>Como você joga?</legend>
         <div class="grid">
           <div class="field full"><label for="playstyle">No dia a dia, você prefere construir e farmar ou fazer roleplay?</label><div class="hint">1 = foco em construção e farm; 5 = foco em roleplay.</div><select id="playstyle" name="playstyle"><option value="">Selecione</option><option value="1">1 — Muito mais construção e farm</option><option value="2">2</option><option value="3">3 — Um pouco dos dois</option><option value="4">4</option><option value="5">5 — Muito mais roleplay</option></select></div>
           <div class="field full"><label for="events">Você gostaria de participar dos eventos da história principal, como missões e acontecimentos de lore?</label><select id="events" name="events"><option value="">Selecione</option><option>Quero participar de tudo que puder</option><option>Tenho interesse, dependendo da disponibilidade</option><option>Prefiro participar de vez em quando</option><option>Prefiro focar nas minhas próprias histórias</option></select></div>
@@ -102,7 +104,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>5. Identidade do personagem</legend>
+        <legend>Identidade do personagem</legend>
         <div class="grid">
           <div class="field"><label for="charname">Nome do personagem *</label><input id="charname" name="charname" required maxlength="70" placeholder="Nome completo ou apelido"></div>
           <div class="field"><label for="charage">Idade do personagem *</label><input id="charage" name="charage" required maxlength="30" placeholder="Ex.: 24 anos, desconhecida"></div>
@@ -114,7 +116,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>6. História e motivações</legend>
+        <legend>História e motivações</legend>
         <div class="grid">
           <div class="field full"><label for="history">História do personagem *</label><textarea id="history" name="history" required maxlength="6000" placeholder="Conte sua origem, acontecimentos importantes e como era sua vida antes de chegar a Nexus."></textarea><span class="hint">Evite resumir tudo em poderes ou feitos. Dê contexto para quem é o personagem.</span></div>
           <div class="field full"><label for="goals">Objetivos e motivações *</label><textarea id="goals" name="goals" required maxlength="2200" placeholder="O que deseja alcançar? O que o mantém seguindo em frente?"></textarea></div>
@@ -123,7 +125,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>7. Habilidades e limitações</legend>
+        <legend>Habilidades e limitações</legend>
         <div class="grid">
           <div class="field full"><label for="abilities">Habilidades e poderes *</label><textarea id="abilities" name="abilities" required maxlength="3500" placeholder="Explique cada habilidade, o que ela faz e como é utilizada."></textarea></div>
           <div class="field full"><label for="limits">Limitações, fraquezas e custos *</label><textarea id="limits" name="limits" required maxlength="3000" placeholder="Quais são os limites dos poderes? Existem custos, condições, riscos ou pontos fracos?"></textarea></div>
@@ -132,7 +134,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>8. Integração no OMNI SMP</legend>
+        <legend>Integração no OMNI SMP</legend>
         <div class="grid">
           <div class="field full"><label for="arrival">Como o personagem reagiria ao chegar a Nexus? *</label><textarea id="arrival" name="arrival" required maxlength="1800" placeholder="Como lidaria com um mundo desconhecido e com pessoas de outras realidades?"></textarea></div>
           <div class="field full"><label for="alignment">Como ele tende a agir diante do conflito envolvendo OMNI e Vorakh?</label><select id="alignment" name="alignment"><option value="">Ainda não sabe / prefere descobrir em jogo</option><option>Aliado de OMNI</option><option>Aliado de Vorakh</option><option>Independente</option><option>Outro caminho</option></select></div>
@@ -141,7 +143,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>9. Confirmação</legend>
+        <legend>Confirmação</legend>
         <label class="checkline"><input type="checkbox" id="agreement" required><span>Confirmo que as informações apresentadas são verdadeiras dentro da proposta do personagem e entendo que a equipe poderá solicitar ajustes de poderes, raça ou habilidades para manter o equilíbrio e a coerência do RPG. *</span></label>
       </fieldset>
 
