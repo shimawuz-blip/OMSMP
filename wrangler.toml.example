@@ -5,20 +5,20 @@ compatibility_date = "2026-12-15"
 [assets]
 directory = "."
 binding = "ASSETS"
-run_worker_first = ["/*"]\nexclude = ["src/**", "migrations/**", "wrangler.toml.example", "README.md"]
-# Antes de publicar, configure o banco D1 e remova os comentários abaixo:
-#
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "omni-smp"
-# database_id = "COLE_AQUI_O_ID_DO_D1"
-#
+run_worker_first = ["/*"]
+exclude = ["src/**", "migrations/**", "wrangler.toml.example", "README.md", ".git/**"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "omni-smp"
+database_id = "COLE_AQUI_O_ID_DO_D1"
+migrations_dir = "migrations"
+
+# Para uploads de imagens, crie o bucket omni-smp-media e descomente:
 # [[r2_buckets]]
 # binding = "MEDIA"
 # bucket_name = "omni-smp-media"
-#
-# Configure os secrets pelo terminal:
+
+# Configure estes secrets no Cloudflare:
 # npx wrangler secret put ADMIN_PASSWORD
 # npx wrangler secret put SESSION_SECRET
-#
-# A pasta migrations contém o SQL inicial do banco.
