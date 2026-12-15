@@ -44,6 +44,26 @@
     .notice{color:#8f89a2;font-size:12px;line-height:1.6;max-width:430px}
     #feedback{display:none;margin-top:18px;padding:14px;border:1px solid #a77aff55;border-radius:8px;color:#d7c4ff;background:#a77aff12;line-height:1.6}
     footer{text-align:center;padding:28px;color:#777187;border-top:1px solid #ffffff12;font-size:13px}
+    #download-pdf{background:#d7c4ff;color:#171020}
+    #download-pdf[hidden]{display:none}
+    #pdf-sheet{display:none}
+    @media print{
+      @page{size:A4;margin:16mm}
+      body{background:#fff!important;color:#171421!important;font-family:Arial,sans-serif}
+      header,footer{display:none!important}
+      main{max-width:none!important;margin:0!important;padding:0!important}
+      main>*:not(#pdf-sheet){display:none!important}
+      #pdf-sheet{display:block!important;color:#171421!important}
+      #pdf-sheet h1{font-size:26px;color:#24183a;margin:0 0 6px}
+      #pdf-sheet .pdf-subtitle{color:#655b72;font-size:12px;margin-bottom:22px}
+      #pdf-sheet .pdf-section{border:1px solid #ddd6e8;border-radius:8px;padding:13px 15px;margin:0 0 12px;break-inside:avoid}
+      #pdf-sheet h2{font-size:15px;color:#593b83;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #e7e1ed}
+      #pdf-sheet .pdf-entry{margin:0 0 9px;break-inside:avoid}
+      #pdf-sheet .pdf-entry:last-child{margin-bottom:0}
+      #pdf-sheet .pdf-label{font-size:10px;font-weight:bold;color:#62576e;margin-bottom:3px}
+      #pdf-sheet .pdf-value{font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+      #pdf-sheet .pdf-footer{font-size:9px;color:#777;margin-top:18px}
+    }
     @media(max-width:650px){header{flex-direction:column;gap:18px}nav{justify-content:center;gap:14px}nav a{font-size:12px}form{padding:20px}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
   </style>
 </head>
@@ -151,17 +171,89 @@
         <button type="submit">Revisar ficha</button>
         <p class="notice">Os campos com * são obrigatórios. Esta é uma versão de avaliação: o envio e o armazenamento das respostas ainda serão configurados após a revisão do formulário.</p>
       </div>
-      <div id="feedback" role="status">A estrutura do formulário foi validada. O envio definitivo ainda não está ativado; suas respostas não foram armazenadas.</div>
+      <div id="feedback" role="status">Sua ficha foi validada. Use o botão abaixo para abrir a janela de impressão e escolher “Salvar como PDF”.</div>
+      <button type="button" id="download-pdf" hidden>Baixar ficha em PDF</button>
+      <section id="pdf-sheet" aria-label="Ficha pronta para salvar em PDF"></section>
     </form>
   </main>
   <footer>OMNI SMP © 2026 — Todos os direitos reservados.</footer>
   <script>
-    document.getElementById('character-form').addEventListener('submit', function(event) {
+    const characterForm = document.getElementById('character-form');
+    const pdfSheet = document.getElementById('pdf-sheet');
+    const downloadPdfButton = document.getElementById('download-pdf');
+
+    function addPdfText(parent, tag, className, value) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = value;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function buildPdfSheet() {
+      pdfSheet.replaceChildren();
+      const characterName = characterForm.elements.charname.value.trim() || 'Personagem';
+      addPdfText(pdfSheet, 'h1', '', characterName);
+      addPdfText(pdfSheet, 'p', 'pdf-subtitle', 'OMNI SMP • Ficha de personagem');
+
+      characterForm.querySelectorAll('fieldset').forEach((fieldset) => {
+        const legend = fieldset.querySelector('legend');
+        if (!legend || legend.textContent.trim() === 'Confirmação') return;
+
+        const section = document.createElement('section');
+        section.className = 'pdf-section';
+        addPdfText(section, 'h2', '', legend.textContent.trim());
+
+        fieldset.querySelectorAll('.field').forEach((field) => {
+          const label = field.querySelector(':scope > label');
+          if (!label) return;
+
+          const controls = Array.from(field.querySelectorAll('input, select, textarea'))
+            .filter(control => control.type !== 'button' && control.type !== 'submit');
+          if (!controls.length) return;
+
+          let value = '';
+          const first = controls[0];
+          if (first.type === 'checkbox' || first.type === 'radio') {
+            value = controls
+              .filter(control => control.checked)
+              .map(control => {
+                const optionLabel = control.closest('label');
+                return optionLabel ? optionLabel.textContent.trim() : control.value;
+              })
+              .join(', ');
+          } else if (first.tagName === 'SELECT') {
+            value = first.selectedOptions[0]?.textContent.trim() || '';
+            if (first.value === '') value = '';
+          } else {
+            value = first.value.trim();
+          }
+          if (!value) return;
+
+          const entry = document.createElement('div');
+          entry.className = 'pdf-entry';
+          addPdfText(entry, 'div', 'pdf-label', label.textContent.replace('*', '').trim());
+          addPdfText(entry, 'div', 'pdf-value', value);
+          section.appendChild(entry);
+        });
+
+        if (section.querySelector('.pdf-entry')) pdfSheet.appendChild(section);
+      });
+
+      addPdfText(pdfSheet, 'p', 'pdf-footer', 'Documento gerado pelo site do OMNI SMP.');
+    }
+
+    characterForm.addEventListener('submit', function(event) {
       event.preventDefault();
       if (!this.reportValidity()) return;
-      const feedback = document.getElementById('feedback');
-      feedback.style.display = 'block';
-      feedback.scrollIntoView({behavior:'smooth',block:'center'});
+      buildPdfSheet();
+      document.getElementById('feedback').style.display = 'block';
+      downloadPdfButton.hidden = false;
+      document.getElementById('feedback').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+
+    downloadPdfButton.addEventListener('click', function() {
+      window.print();
     });
   </script>
 </body>
