@@ -168,10 +168,10 @@
       </fieldset>
 
       <div class="actions">
-        <button type="submit">Revisar ficha</button>
-        <p class="notice">Os campos com * são obrigatórios. A revisão permite conferir os campos e gerar um PDF no seu dispositivo. O envio para a equipe e o armazenamento online ainda não estão ativos.</p>
+        <button type="submit">Enviar inscrição</button>
+        <p class="notice">Os campos com * são obrigatórios. Ao enviar, sua inscrição será armazenada para análise da equipe. Depois você poderá salvar uma cópia em PDF.</p>
       </div>
-      <div id="feedback" role="status">Sua ficha foi validada. Use o botão abaixo para abrir a janela de impressão e escolher “Salvar como PDF”.</div>
+      <div id="feedback" role="status">Sua inscrição foi enviada. Você também pode salvar uma cópia em PDF no seu dispositivo.</div>
       <button type="button" id="download-pdf" hidden>Salvar inscrição em PDF</button>
       <section id="pdf-sheet" aria-label="Ficha pronta para salvar em PDF"></section>
     </form>
@@ -243,13 +243,38 @@
       addPdfText(pdfSheet, 'p', 'pdf-footer', 'Documento gerado pelo site do OMNI SMP.');
     }
 
-    characterForm.addEventListener('submit', function(event) {
+    characterForm.addEventListener('submit', async function(event) {
       event.preventDefault();
       if (!this.reportValidity()) return;
-      buildPdfSheet();
-      document.getElementById('feedback').style.display = 'block';
-      downloadPdfButton.hidden = false;
-      document.getElementById('feedback').scrollIntoView({behavior:'smooth',block:'center'});
+      const submitButton = this.querySelector('button[type="submit"]');
+      const feedback = document.getElementById('feedback');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Enviando...';
+      feedback.style.display = 'block';
+      feedback.textContent = 'Enviando sua inscrição para a equipe...';
+      try {
+        const data = {};
+        new FormData(this).forEach((value, key) => {
+          if (key in data) data[key] = Array.isArray(data[key]) ? [...data[key], value] : [data[key], value];
+          else data[key] = value;
+        });
+        const response = await fetch('/api/applications', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Não foi possível enviar sua inscrição.');
+        buildPdfSheet();
+        feedback.textContent = 'Inscrição enviada com sucesso! Guarde seu número de protocolo: ' + result.id + '. Você também pode salvar uma cópia em PDF.';
+        downloadPdfButton.hidden = false;
+        feedback.scrollIntoView({behavior:'smooth',block:'center'});
+      } catch (error) {
+        feedback.textContent = error.message + ' Seus dados continuam preenchidos. Tente novamente mais tarde.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Enviar inscrição';
+      }
     });
 
     downloadPdfButton.addEventListener('click', function() {
