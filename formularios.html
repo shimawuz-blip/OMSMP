@@ -3,51 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080811">
+  <meta name="theme-color" content="#09090d">
   <title>Formulários | OMNI SMP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root{--bg:#09090d;--text:#f4f2f7;--muted:#9995a2;--purple:#a56cff;--line:#ffffff20}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{min-height:100vh;background:#080811;color:#f4f0ff;font-family:Arial,sans-serif}
-    header{padding:22px 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
-    .logo{font-size:23px;font-weight:900;letter-spacing:4px;color:#b58aff}
-    nav{display:flex;gap:24px;flex-wrap:wrap}
-    nav a{color:#aaa4bd;text-decoration:none;font-size:14px}
-    nav a:hover{color:#c5a5ff}
-    main{max-width:1050px;margin:auto;padding:75px 24px 100px}
-    .eyebrow{color:#c5a5ff;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
-    h1{font-size:clamp(38px,7vw,62px);margin-bottom:16px}
-    .intro{color:#aaa4bd;line-height:1.8;max-width:680px}
-    .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:42px}
-    .form-card{display:block;text-decoration:none;color:inherit;padding:28px;border-radius:14px;background:#11111e;border:1px solid #ffffff16;transition:.2s}
-    .form-card:hover{border-color:#a77aff88;transform:translateY(-4px)}
-    .number{color:#a77aff;font-size:13px;letter-spacing:2px;margin-bottom:22px}
-    h2{font-size:23px;margin-bottom:12px}
-    .form-card p{color:#aaa4bd;line-height:1.7;font-size:14px}
-    .open{display:inline-block;margin-top:24px;color:#c5a5ff;font-weight:bold;font-size:14px}
-    footer{text-align:center;padding:28px;color:#777187;border-top:1px solid #ffffff12;font-size:13px}
-    @media(max-width:650px){header{flex-direction:column;gap:18px}nav{justify-content:center;gap:14px}nav a{font-size:12px}}
+    body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    header{height:82px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:#09090de8;backdrop-filter:blur(16px)}
+    .logo{text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;letter-spacing:4px}.logo span{color:var(--purple)}
+    nav{display:flex;gap:clamp(14px,2.5vw,34px);align-items:center}nav a{color:#aaa6b1;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}nav a:hover,nav a[aria-current=page]{color:#fff}nav a[aria-current=page]:after{content:"";display:block;height:2px;background:var(--purple);margin-top:7px}
+    main{width:min(1120px,90%);margin:auto;padding:100px 0 120px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#d2b8ff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--purple);box-shadow:0 0 12px var(--purple)}
+    .heading{position:relative;margin:24px 0 18px}.ghost-title{position:absolute;left:-7px;top:-52px;z-index:-1;font-family:'Barlow Condensed',sans-serif;font-size:clamp(100px,20vw,230px);font-weight:900;line-height:1;color:#ffffff08;letter-spacing:-5px;white-space:nowrap}
+    h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(65px,10vw,112px);line-height:.9;text-transform:uppercase;letter-spacing:-2px}
+    .intro{max-width:650px;color:var(--muted);font-size:15px;line-height:1.85}
+    .form-list{margin-top:65px;border-top:1px solid var(--line)}
+    .form-card{display:grid;grid-template-columns:100px 1fr auto;gap:25px;align-items:center;padding:30px 22px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+    .form-card:hover{background:#a56cff0c}
+    .number{font-family:'Barlow Condensed',sans-serif;color:var(--purple);font-size:34px;font-weight:700}
+    .form-meta{color:#b99ae8;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+    h2{font-family:'Barlow Condensed',sans-serif;font-size:35px;text-transform:uppercase;line-height:1.05;margin-bottom:8px}
+    .form-card p{max-width:650px;color:var(--muted);font-size:13px;line-height:1.7}
+    .open{display:inline-flex;align-items:center;gap:12px;color:#e4d5ff;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}.arrow{width:38px;height:38px;border:1px solid #a56cff66;border-radius:50%;display:grid;place-items:center;color:var(--purple);font-size:18px;transition:.2s}.form-card:hover .arrow{background:var(--purple);color:#100b17;transform:rotate(45deg)}
+    .footnote{margin-top:28px;color:#77727e;font-size:11px;line-height:1.7}
+    footer{border-top:1px solid var(--line);padding:26px 5%;display:flex;justify-content:space-between;gap:20px;color:#77727e;font-size:11px}footer strong{font-family:'Barlow Condensed',sans-serif;color:#d8d2df;letter-spacing:2px;font-size:17px}
+    @media(max-width:650px){header{height:auto;min-height:76px;padding:16px 5%;flex-direction:column;gap:14px}nav{gap:13px;justify-content:center;flex-wrap:wrap}nav a{font-size:10px}main{padding:75px 0 90px}.form-card{grid-template-columns:48px 1fr;gap:14px;padding:24px 8px}.number{font-size:27px}.open{grid-column:2}.ghost-title{top:-25px}.form-card h2{font-size:30px}footer{flex-direction:column}}
   </style>
 </head>
 <body>
   <header>
-    <a class="logo" href="index.html" style="text-decoration:none">OMNI</a>
-    <nav>
+    <a class="logo" href="index.html" aria-label="OMNI início">OMNI<span>.</span></a>
+    <nav aria-label="Navegação principal">
       <a href="index.html">Início</a><a href="wiki.html">Wiki</a><a href="formularios.html" aria-current="page">Formulários</a><a href="modpack.html">Modpack</a><a href="noticias.html">Notícias</a>
     </nav>
   </header>
   <main>
-    <div class="eyebrow">OMNI SMP • Central de formulários</div>
-    <h1>Formulários</h1>
-    <p class="intro">Esta é a central de formulários do OMNI SMP. Aqui você encontra os formulários disponíveis para participar do projeto. Atualmente, a inscrição é feita por meio de um único formulário, que também inclui a ficha do personagem.</p>
-    <section class="forms">
+    <div class="eyebrow">OMNI SMP · Central de formulários</div>
+    <div class="heading"><div class="ghost-title" aria-hidden="true">ACCESS</div><h1>Faça parte<br>do universo.</h1></div>
+    <p class="intro">Este é o ponto de entrada para quem deseja participar do OMNI SMP. Preencha o formulário com seus dados e apresente o personagem que fará parte dessa realidade. A ficha do personagem já está incluída na inscrição.</p>
+    <section class="form-list" aria-label="Formulários disponíveis">
       <a class="form-card" href="formulario-rpg.html">
-        <div class="number">FORMULÁRIO 01 • INSCRIÇÃO</div>
-        <h2>Formulário de inscrição</h2>
-        <p>Informe seus dados, sua experiência e disponibilidade e apresente o personagem que deseja interpretar. A ficha faz parte da própria inscrição.</p>
-        <span class="open">Preencher formulário →</span>
+        <div class="number">01</div>
+        <div><div class="form-meta">Formulário de inscrição · Aberto</div><h2>Inscrição OMNI SMP</h2><p>Informe seus dados, sua experiência e disponibilidade e apresente o personagem que deseja interpretar. Tudo em um único formulário.</p></div>
+        <span class="open">Preencher <span class="arrow">↗</span></span>
       </a>
     </section>
+    <p class="footnote">As informações enviadas serão utilizadas pela equipe para avaliar sua participação no projeto.</p>
   </main>
-  <footer>OMNI SMP © 2026 — Todos os direitos reservados.</footer>
+  <footer><strong>OMNI SMP</strong><span>© 2026 — Todos os direitos reservados.</span><span>UM UNIVERSO, INFINITAS POSSIBILIDADES.</span></footer>
 </body>
 </html>
