@@ -66,6 +66,43 @@
     }
     @media(max-width:650px){header{flex-direction:column;gap:18px}nav{justify-content:center;gap:14px}nav a{font-size:12px}form{padding:20px}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
   </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="omni-editorial-theme">
+:root{--omni-bg:#09090d;--omni-panel:#121218;--omni-text:#f4f2f7;--omni-muted:#aaa5b2;--omni-purple:#a56cff;--omni-line:#ffffff20}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background-color:var(--omni-bg)!important;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px)!important;background-size:54px 54px!important;color:var(--omni-text)!important;font-family:'DM Sans',Arial,sans-serif!important;line-height:1.75;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 0%,#8c43f21c,transparent 42%)}
+header{padding:18px max(5%,24px)!important;min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#09090de8!important;border-bottom:1px solid var(--omni-line)!important;backdrop-filter:blur(14px)}
+.logo{font-family:'Barlow Condensed',sans-serif!important;font-size:30px!important;font-weight:900!important;letter-spacing:4px!important;color:#f4f2f7!important;text-decoration:none!important}
+.logo:after{content:".";color:var(--omni-purple)}
+nav{display:flex;align-items:center;gap:clamp(13px,2.2vw,30px)!important;flex-wrap:wrap}
+nav a,header>a:last-child{color:#aaa5b2!important;text-decoration:none!important;font-size:11px!important;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+nav a:hover,header>a:last-child:hover{color:#fff!important}
+main{width:min(1120px,90%)!important;max-width:1120px!important;margin:0 auto!important;padding:clamp(52px,8vw,95px) 0!important}
+h1,h2,h3,h4{font-family:'Barlow Condensed',Impact,sans-serif!important;text-transform:uppercase;line-height:1.02}
+h1{font-size:clamp(54px,9vw,100px)!important;letter-spacing:-1px;margin:15px 0 20px!important}
+h2{font-size:clamp(28px,4vw,42px)!important;color:#e8ddf8!important;margin:26px 0 13px!important}
+h3{font-size:27px!important;color:#f1eaff!important}
+p,li{color:#c3becb}
+.tag,.eyebrow,.section-kicker{color:#c5a6f5!important;font-size:10px!important;font-weight:800;letter-spacing:2.5px!important;text-transform:uppercase}
+.intro{color:var(--omni-muted)!important;max-width:720px;line-height:1.9}
+section{margin:34px 0}
+article,.card,.form-card,.news-card,.wiki-card,.item,.panel,.note,.callout,.entry,.timeline-item,.grid>*,.cards>*{border:1px solid var(--omni-line)!important;background:linear-gradient(145deg,#17151e,#101015)!important;border-radius:3px!important;box-shadow:none!important}
+a{transition:color .2s,border-color .2s,transform .2s}
+a:hover{color:#d8c1ff}
+button,.button,.btn,input[type=submit]{font-family:'DM Sans',sans-serif;font-weight:800;letter-spacing:.5px;border-radius:3px!important}
+button,.button.primary,.btn.primary,input[type=submit]{background:var(--omni-purple)!important;color:#100b17!important;border:1px solid var(--omni-purple)!important}
+input,textarea,select{background:#0c0c12!important;color:#f4f2f7!important;border:1px solid #ffffff28!important;border-radius:3px!important}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--omni-purple)!important}
+footer{border-top:1px solid var(--omni-line)!important;color:#827d89!important;background:transparent!important;font-size:11px;letter-spacing:.4px}
+img{max-width:100%}
+@media(max-width:650px){header{justify-content:center!important}nav{justify-content:center}main{width:90%!important;padding:55px 0!important}h1{font-size:clamp(48px,15vw,76px)!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
   <header>
