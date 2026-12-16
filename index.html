@@ -1,276 +1,124 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080811">
+  <meta name="theme-color" content="#09090d">
   <title>OMNI SMP | Entre Mundos</title>
   <meta name="description" content="OMNI SMP — Um universo, infinitas possibilidades.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #080811;
-      color: #f4f0ff;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-    }
-
-    header {
-      width: 100%;
-      padding: 24px 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #ffffff12;
-      background: #080811;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      color: #b58aff;
-    }
-
-    nav {
-      display: flex;
-      gap: 28px;
-    }
-
-    nav a {
-      color: #aaa4bd;
-      text-decoration: none;
-      font-size: 14px;
-      transition: .2s;
-    }
-
-    nav a:hover {
-      color: #c5a5ff;
-    }
-
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 60px 20px;
-      background:
-        radial-gradient(ellipse at center, #542b9233, transparent 65%);
-    }
-
-    .tag {
-      color: #c5a5ff;
-      border: 1px solid #a77aff55;
-      background: #a77aff12;
-      padding: 9px 18px;
-      border-radius: 30px;
-      font-size: 12px;
-      letter-spacing: 3px;
-      margin-bottom: 28px;
-    }
-
-    h1 {
-      font-size: clamp(55px, 10vw, 110px);
-      letter-spacing: 12px;
-      font-weight: 900;
-      background: linear-gradient(120deg, #ffffff, #b88aff, #7650c9);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .subtitle {
-      color: #aaa4bd;
-      font-size: 18px;
-      margin-top: 15px;
-      max-width: 600px;
-      line-height: 1.7;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 15px;
-      margin-top: 38px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn {
-      padding: 15px 27px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 14px;
-      transition: .2s;
-    }
-
-    .primary {
-      background: #a77aff;
-      color: #080811;
-    }
-
-    .primary:hover {
-      background: #c4a4ff;
-      transform: translateY(-3px);
-    }
-
-    .secondary {
-      border: 1px solid #ffffff30;
-      color: white;
-    }
-
-    .secondary:hover {
-      border-color: #a77aff;
-      color: #c5a5ff;
-    }
-
-    .section {
-      padding: 75px 10%;
-      text-align: center;
-    }
-
-    .section h2 {
-      font-size: 30px;
-      margin-bottom: 18px;
-    }
-
-    .section p {
-      color: #aaa4bd;
-      line-height: 1.8;
-      max-width: 700px;
-      margin: auto;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-top: 40px;
-      text-align: left;
-    }
-
-    .card {
-      padding: 28px;
-      border: 1px solid #ffffff12;
-      background: #11111e;
-      border-radius: 12px;
-      transition: .2s;
-    }
-
-    .card:hover {
-      border-color: #a77aff77;
-      transform: translateY(-5px);
-    }
-
-    .card h3 {
-      color: #c5a5ff;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      font-size: 14px;
-      margin: 0;
-    }
-
-    footer {
-      padding: 30px;
-      text-align: center;
-      color: #777187;
-      border-top: 1px solid #ffffff12;
-      font-size: 13px;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-
-      h1 {
-        letter-spacing: 5px;
-      }
-    }
+    :root{--bg:#09090d;--panel:#111116;--text:#f4f2f7;--muted:#9995a2;--purple:#a56cff;--line:#ffffff20;--max:1240px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    a{color:inherit}
+    .site-header{height:82px;padding:0 max(5vw,24px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:#09090de8;backdrop-filter:blur(16px);position:relative;z-index:5}
+    .logo{text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;letter-spacing:4px}
+    .logo span{color:var(--purple)}
+    nav{display:flex;align-items:center;gap:clamp(14px,2.5vw,34px)}
+    nav a{text-decoration:none;color:#aaa6b1;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+    nav a:hover,nav a[aria-current=page]{color:#fff}
+    nav a[aria-current=page]:after{content:"";display:block;height:2px;background:var(--purple);margin-top:7px}
+    .hero{width:min(var(--max),90%);min-height:690px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;position:relative;padding:78px 0 90px}
+    .hero:before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:8%;top:14%;background:#8c43f21c;filter:blur(90px);pointer-events:none}
+    .hero-copy{position:relative;z-index:2;padding:35px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid #a56cff66;border-radius:99px;padding:9px 14px;color:#d2b8ff;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--purple);box-shadow:0 0 12px var(--purple)}
+    h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(100px,17vw,220px);line-height:.76;letter-spacing:-5px;font-weight:900;margin:34px 0 25px;position:relative}
+    h1:after{content:"";display:block;width:100px;height:7px;background:var(--purple);margin-top:24px}
+    .hero-copy p{max-width:490px;color:#aaa6b1;font-size:16px;line-height:1.8}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .button{min-height:48px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1px;border:1px solid var(--line);transition:.2s}
+    .button.primary{background:var(--purple);border-color:var(--purple);color:#100b17}
+    .button:hover{transform:translateY(-3px);border-color:var(--purple)}
+    .hero-art{height:500px;position:relative;display:grid;place-items:center}
+    .hero-word{position:absolute;font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(150px,22vw,300px);font-weight:900;line-height:.8;letter-spacing:-12px;color:#ffffff08;transform:rotate(-90deg);white-space:nowrap;right:-18%;top:26%;z-index:0}
+    .art-frame{position:relative;width:min(100%,470px);height:420px;border:1px solid #ffffff35;background:linear-gradient(145deg,#21152f,#111116 60%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+    .art-frame:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 52% 48%,#a56cff45,transparent 54%),linear-gradient(135deg,transparent 45%,#a56cff1b 45.2%,transparent 65%)}
+    .art-frame:after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff70 .8px,transparent .8px);background-size:7px 7px;opacity:.12;mask-image:radial-gradient(ellipse at 70% 30%,black,transparent 65%)}
+    .frame-cross{position:absolute;width:30px;height:30px;border-color:var(--purple);z-index:2}
+    .frame-cross.one{top:13px;left:13px;border-top:1px solid;border-left:1px solid}
+    .frame-cross.two{bottom:13px;right:13px;border-bottom:1px solid;border-right:1px solid}
+    .orbit{position:absolute;width:300px;height:300px;border:1px solid #b88bff55;border-radius:50%;transform:rotate(-28deg) scaleY(.42);z-index:1}
+    .orbit.two{width:380px;height:380px;transform:rotate(48deg) scaleY(.42);border-color:#ffffff2b}
+    .monogram{position:relative;z-index:2;font-family:'Barlow Condensed',sans-serif;font-size:clamp(220px,30vw,360px);font-weight:900;line-height:.8;letter-spacing:-18px;color:#f1edf7;text-shadow:12px 10px 0 #8e50df;transform:translateX(-8px)}
+    .art-note{position:absolute;z-index:3;bottom:22px;left:22px;font-size:9px;letter-spacing:2px;color:#d9c6f7;text-transform:uppercase}
+    .side-index{position:absolute;right:0;bottom:18px;color:#77717e;font-size:10px;letter-spacing:2px;writing-mode:vertical-rl}
+    .intro{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 5%;display:flex;justify-content:space-between;gap:30px;align-items:center}
+    .intro strong{font-family:'Barlow Condensed',sans-serif;font-size:clamp(25px,4vw,42px);text-transform:uppercase;line-height:1}
+    .intro p{max-width:520px;color:var(--muted);font-size:13px;line-height:1.8}
+    .section{width:min(var(--max),90%);margin:auto;padding:105px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:35px}
+    .section-kicker{font-size:10px;letter-spacing:3px;color:var(--purple);font-weight:800;text-transform:uppercase;margin-bottom:12px}
+    h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,7vw,82px);line-height:.9;text-transform:uppercase}
+    .section-head p{max-width:350px;color:var(--muted);font-size:13px;line-height:1.8}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{min-height:245px;padding:25px;background:linear-gradient(145deg,#15151c,#0e0e13);border:1px solid #ffffff20;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+    .card:hover{transform:translateY(-6px);border-color:#a56cff99}
+    .card:after{content:"";position:absolute;width:150px;height:150px;right:-55px;top:-60px;background-image:radial-gradient(#a56cff 1px,transparent 1px);background-size:7px 7px;opacity:.2;mask-image:radial-gradient(circle,black,transparent 70%)}
+    .card-number{font-family:'Barlow Condensed',sans-serif;color:var(--purple);font-size:18px;letter-spacing:2px}
+    .card h3{font-family:'Barlow Condensed',sans-serif;font-size:34px;text-transform:uppercase;margin:44px 0 10px}
+    .card p{color:var(--muted);font-size:13px;line-height:1.7;max-width:300px}
+    footer{border-top:1px solid var(--line);padding:26px 5%;display:flex;justify-content:space-between;gap:20px;color:#77727e;font-size:11px;letter-spacing:.5px}
+    footer strong{font-family:'Barlow Condensed',sans-serif;color:#d8d2df;letter-spacing:2px;font-size:17px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:60px 0 80px;min-height:auto}.hero-art{height:390px;grid-row:1}.art-frame{height:340px}.hero-word{right:-10%;font-size:180px}.monogram{font-size:280px}.side-index{display:none}.hero-copy{padding:35px 0 10px}.intro{align-items:flex-start;flex-direction:column}.section{padding:75px 0}.cards{grid-template-columns:1fr}.card{min-height:205px}.card h3{margin-top:28px}}
+    @media(max-width:600px){.site-header{height:auto;min-height:76px;padding:16px 5%;flex-direction:column;gap:14px}.logo{font-size:26px}nav{gap:13px;justify-content:center;flex-wrap:wrap}nav a{font-size:10px}.hero{width:90%;padding-top:35px}.hero-art{height:300px}.art-frame{height:270px}.monogram{font-size:220px}.hero-word{font-size:145px;right:-17%}.hero-copy h1{font-size:116px}.hero-copy p{font-size:14px}.section-head{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="logo">OMNI</div>
-
-    <nav>
-      <a href="index.html">Início</a>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="OMNI início">OMNI<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="index.html" aria-current="page">Início</a>
       <a href="wiki.html">Wiki</a>
       <a href="formularios.html">Formulários</a>
       <a href="modpack.html">Modpack</a>
       <a href="noticias.html">Notícias</a>
     </nav>
   </header>
-
   <main>
     <section class="hero">
-      <div class="tag">OMNI SMP • UM UNIVERSO, INFINITAS POSSIBILIDADES</div>
-
-      <h1>OMNI</h1>
-
-      <p class="subtitle">
-        Entre mundos, realidades e possibilidades.
-        Uma nova jornada começa onde todas as existências se encontram.
-      </p>
-
-      <div class="buttons">
-        <a href="wiki.html" class="btn primary">Explorar a Wiki</a>
-        <a href="formularios.html" class="btn secondary">Ver formulários</a>
+      <div class="hero-copy">
+        <div class="eyebrow">OMNI SMP · Um universo, infinitas possibilidades</div>
+        <h1>ENTRE<br>MUNDOS.</h1>
+        <p>Um ponto de encontro entre diferentes realidades. Explore o desconhecido, descubra o que existe além das fendas e encontre seu lugar no universo OMNI.</p>
+        <div class="hero-actions">
+          <a href="wiki.html" class="button primary">Explorar a Wiki ↗</a>
+          <a href="formularios.html" class="button">Fazer parte ↗</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Identidade visual do OMNI">
+        <div class="hero-word" aria-hidden="true">OMNI</div>
+        <div class="art-frame">
+          <span class="frame-cross one"></span><span class="frame-cross two"></span>
+          <span class="orbit"></span><span class="orbit two"></span>
+          <div class="monogram" aria-hidden="true">O</div>
+          <span class="art-note">FIG. 001 — THE BEGINNING</span>
+        </div>
+        <span class="side-index">REALIDADES · 001 / ∞</span>
       </div>
     </section>
-
+    <section class="intro">
+      <strong>Uma existência.<br>Infinitas possibilidades.</strong>
+      <p>OMNI surgiu diante do vazio. Agora, diferentes essências e realidades se encontram em um mesmo espaço — e nem tudo que existe deseja permanecer em equilíbrio.</p>
+    </section>
     <section class="section">
-      <h2>Bem-vindo ao OMNI SMP</h2>
-
-      <p>
-        OMNI é o ponto de encontro entre diferentes mundos e universos.
-        Um lugar onde indivíduos de realidades distintas foram reunidos
-        e precisam descobrir o que existe por trás desse encontro.
-      </p>
-
+      <div class="section-head">
+        <div><div class="section-kicker">Explore o universo · 01—03</div><h2>O que existe<br>além?</h2></div>
+        <p>Conheça os pilares que dão forma ao universo e descubra as histórias que ainda estão sendo escritas.</p>
+      </div>
       <div class="cards">
-        <div class="card">
-          <h3>Cosmologia</h3>
-          <p>Conheça a estrutura da existência e os mistérios por trás de OMNI.</p>
-        </div>
-
-        <div class="card">
-          <h3>Os Guias</h3>
-          <p>As essências criadas por OMNI para representar aspectos da existência.</p>
-        </div>
-
-        <div class="card">
-          <h3>Vorakh</h3>
-          <p>Uma presença desconhecida que ameaça consumir tudo o que existe.</p>
-        </div>
+        <article class="card"><div class="card-number">01 / COSMOLOGIA</div><h3>A origem</h3><p>Entenda como OMNI surgiu e conheça as leis que sustentam toda a existência.</p></article>
+        <article class="card"><div class="card-number">02 / OS GUIAS</div><h3>As essências</h3><p>Conheça os Guias, manifestações que conectam OMNI aos mundos e seus habitantes.</p></article>
+        <article class="card"><div class="card-number">03 / VORAKH</div><h3>O desconhecido</h3><p>Uma presença enigmática se move além do que pode ser compreendido.</p></article>
       </div>
     </section>
   </main>
-
-  <footer>
-    OMNI SMP © 2026 — Todos os direitos reservados.
-  </footer>
+  <footer><strong>OMNI SMP</strong><span>© 2026 — Todos os direitos reservados.</span><span>UM UNIVERSO, INFINITAS POSSIBILIDADES.</span></footer>
 </body>
 </html>
